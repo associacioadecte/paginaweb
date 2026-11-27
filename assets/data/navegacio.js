@@ -20,21 +20,21 @@
    ========================================================= */
 window.ADECTE_NAV = [
   { text: 'Inici', pagina: 'inici', href: 'index.html' },
-  { text: 'I Jornada Espacial', pagina: 'jornada-espacial', href: 'jornada-espacial.html' },
-  {
-    text: 'Activitats', pagina: 'activitats', href: 'activitats.html',
-    submenu: [
-      { text: 'Totes les activitats', pagina: 'activitats', href: 'activitats.html' },
-      {text: 'Presentació ADECTE', pagina: 'presentacio', href: 'presentacio-adecte.html'},
-      { text: 'Eclipsi Solar 2026', pagina: 'eclipsi', href: 'eclipsi.html' }
-    ]
-  },
   {
     text: 'Landerer', pagina: 'landerer', href: 'landerer.html',
     submenu: [
       { text: 'El projecte', pagina: 'landerer', href: 'landerer.html' },
       { text: 'Edició I', pagina: 'landerer-edicio-1', href: 'landerer-edicio-1.html' },
       { text: 'Edició II', pagina: 'landerer-edicio-2', href: 'landerer-edicio-2.html' }
+    ]
+  },
+   { text: 'Jornada Espacial', pagina: 'jornada-espacial', href: 'jornada-espacial.html' },
+  {
+    text: 'Activitats', pagina: 'activitats', href: 'activitats.html',
+    submenu: [
+      { text: 'Totes les activitats', pagina: 'activitats', href: 'activitats.html' },
+      {text: 'Presentació ADECTE', pagina: 'presentacio', href: 'presentacio-adecte.html'},
+      { text: 'Eclipsi Solar 2026', pagina: 'eclipsi', href: 'eclipsi.html' }
     ]
   },
   { text: 'Qui som', pagina: 'qui-som', href: 'qui-som.html' },
