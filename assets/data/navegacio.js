@@ -25,7 +25,8 @@ window.ADECTE_NAV = [
     submenu: [
       { text: 'El projecte', pagina: 'landerer', href: 'landerer.html' },
       { text: 'Edició I', pagina: 'landerer-edicio-1', href: 'landerer-edicio-1.html' },
-      { text: 'Edició II', pagina: 'landerer-edicio-2', href: 'landerer-edicio-2.html' }
+      { text: 'Edició II', pagina: 'landerer-edicio-2', href: 'landerer-edicio-2.html' },
+      { text: 'Edició III · 2027', pagina: 'landerer-edicio-3', href: 'https://landerer.adecte.cat' }
     ]
   },
    { text: 'Jornada Espacial', pagina: 'jornada-espacial', href: 'jornada-espacial.html' },
