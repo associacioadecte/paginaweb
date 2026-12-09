@@ -23,35 +23,25 @@
       <ul data-nav-principal></ul>
     </nav>
   </div>
+  <!-- Franja d'inscripcions obertes del Landerer III. Treure-la quan tanqui la convocatòria (18/01/2027). -->
+  <a href="https://landerer.adecte.cat" class="franja-convocatoria" id="franja-convocatoria">
+    <span class="contenidor franja-contingut">
+      <span class="franja-etiqueta">Inscripcions obertes</span>
+      <span class="franja-text">Landerer III<span class="franja-detall">: envia el teu experiment a l'estratosfera</span> · fins al 18 de gener</span>
+      <span class="franja-boto">Inscriu-t'hi →</span>
+    </span>
+  </a>
 </header>
 
 <section class="heroi">
   <canvas data-cel-estrellat aria-hidden="true"></canvas>
   <div class="contenidor heroi-contingut">
-    <!-- Avís d'inscripcions obertes del Landerer III. Treure'l quan tanqui la convocatòria (18/01/2027). -->
-    <a href="https://landerer.adecte.cat" class="avis-convocatoria">
-      <span class="avis-etiqueta">Inscripcions obertes</span>
-      <span class="avis-text">Landerer III: envia el teu experiment a l'estratosfera. Fins al 18 de gener de 2027.</span>
-      <span class="avis-boto">Inscriu-t'hi →</span>
-    </a>
     <span class="eyebrow" style="justify-content:center;">Terres de l'Ebre · Divulgació espacial i científica</span>
     <h1>Associació per a la Divulgació Espacial i Científica de les Terres de l'Ebre</h1>
     <p class="lead">Acostem l'astronomia i la ciència al territori amb observacions i activitats de divulgació obertes a tots els públics.</p>
     <div class="heroi-cta">
       <a href="activitats.html" class="btn btn-primari">Veure activitats</a>
       <a href="socis.html" class="btn btn-secundari">Fes-te'n soci</a>
-    </div>
-  </div>
-</section>
-
-<!-- Bàner de la convocatòria del Landerer III. -->
-<section class="seccio ratlla-superior fons-panell" style="text-align:center;">
-  <div class="contenidor">
-    <span class="eyebrow" style="justify-content:center; color:#4FC8DC;">Landerer III · Convocatòria oberta</span>
-    <h2>Envia el teu propi experiment a l'estratosfera</h2>
-    <p class="lead" style="max-width:640px; margin:0 auto 1.5rem;">Per primera vegada, el Projecte Aeroespacial Landerer s'obre a tothom: centres educatius, famílies, grups d'amics, associacions, universitaris i makers. 6 places per a càpsules de fins a 350 g que volaran el 24 d'abril de 2027. Inscripció gratuïta fins al 18 de gener de 2027.</p>
-    <div class="heroi-cta">
-      <a href="https://landerer.adecte.cat" class="btn btn-primari">Inscriu-t'hi</a>
     </div>
   </div>
 </section>
@@ -154,5 +144,13 @@
 <script src="assets/data/navegacio.js"></script>
 <script src="assets/js/main.js"></script>
 <script>document.getElementById('any-actual').textContent = new Date().getFullYear();</script>
+<script>
+  // La franja de la convocatòria s'encongeix en fer scroll.
+  (function(){
+    var f=document.getElementById('franja-convocatoria'); if(!f) return;
+    var act=function(){ f.classList.toggle('petita', window.scrollY>40); };
+    window.addEventListener('scroll', act, {passive:true}); act();
+  })();
+</script>
 </body>
 </html>
