@@ -774,3 +774,21 @@ body[data-pagina="landerer-edicio-2"]{
   animation:pols-places 1.6s ease-in-out infinite;
 }
 @keyframes pols-places{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.07); } }
+
+/* ---------- Avís de convocatòria oberta (portada) ---------- */
+.avis-convocatoria{
+  display:inline-flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:.6rem .9rem;
+  margin:0 auto var(--space-3); padding:.75rem 1rem;
+  background:rgba(79,200,220,.12); border:1px solid rgba(79,200,220,.55); border-radius:var(--radius);
+  color:var(--blanc); text-decoration:none; font-size:.92rem; line-height:1.35;
+  transition:background .2s, transform .2s;
+}
+.avis-convocatoria:hover{ background:rgba(79,200,220,.22); transform:translateY(-1px); }
+.avis-etiqueta{
+  font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.1em; font-size:.7rem;
+  background:#4FC8DC; color:#0b1320; font-weight:700; padding:.3rem .65rem; border-radius:999px;
+}
+.avis-boto{ background:var(--accent); color:#fff; font-weight:600; padding:.4rem .95rem; border-radius:999px; }
+@media (max-width:640px){
+  .avis-convocatoria{ border-radius:var(--radius); padding:.8rem; }
+}
