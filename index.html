@@ -23,14 +23,6 @@
       <ul data-nav-principal></ul>
     </nav>
   </div>
-  <!-- Franja d'inscripcions obertes del Landerer III. Treure-la quan tanqui la convocatòria (18/01/2027). -->
-  <a href="https://landerer.adecte.cat" class="franja-convocatoria" id="franja-convocatoria">
-    <span class="contenidor franja-contingut">
-      <span class="franja-etiqueta">Inscripcions obertes</span>
-      <span class="franja-text">Landerer III<span class="franja-detall">: envia el teu experiment a l'estratosfera</span> · fins al 18 de gener</span>
-      <span class="franja-boto">Inscriu-t'hi →</span>
-    </span>
-  </a>
 </header>
 
 <section class="heroi">
@@ -144,13 +136,5 @@
 <script src="assets/data/navegacio.js"></script>
 <script src="assets/js/main.js"></script>
 <script>document.getElementById('any-actual').textContent = new Date().getFullYear();</script>
-<script>
-  // La franja de la convocatòria s'encongeix en fer scroll.
-  (function(){
-    var f=document.getElementById('franja-convocatoria'); if(!f) return;
-    var act=function(){ f.classList.toggle('petita', window.scrollY>40); };
-    window.addEventListener('scroll', act, {passive:true}); act();
-  })();
-</script>
 </body>
 </html>
