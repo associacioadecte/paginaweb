@@ -128,6 +128,8 @@ function iniciaWidgetCel() {
   const dadesIllum = document.querySelector('[data-lluna-illuminacio]');
   const svgLluna = document.querySelector('[data-lluna-svg]');
   if (!dadesNom && !svgLluna) return;
+  // SunCalc es carrega d'una web externa: si falla, la resta de la pàgina ha de continuar.
+  if (typeof SunCalc === 'undefined') return;
   const { fase, illuminacio, nom } = calculaFaseLunar();
   if (dadesNom) dadesNom.textContent = nom;
   if (dadesIllum) dadesIllum.textContent = Math.round(illuminacio * 100) + ' %';
@@ -200,7 +202,7 @@ function renderitzaAgenda(activitats) {
   contenidors.forEach(contenidor => {
     const mode = contenidor.dataset.agenda;
     const ambEtiqueta = contenidor.dataset.etiquetes === 'true';
-    let filtrades = activitats.filter(a => a.estat === mode);
+    let filtrades = activitats.filter(a => a.estat === mode && !(a.finsA && diesFins(a.finsA) < 0));
 
     if (mode === 'propera' && contenidor.dataset.limit) {
       filtrades = filtrades.slice(0, parseInt(contenidor.dataset.limit, 10));
@@ -478,6 +480,51 @@ function marcaNavActiu() {
   }
 }
 
+/* ---------- Convocatòria del Landerer: franja a totes les pàgines ----------
+   Compta els dies que falten i es retira sola l'endemà del tancament.
+   Si s'allarga el termini, canvia 'tancament' i 'textData' aquí, 'finsA'
+   a assets/data/agenda.js i la data de la targeta de landerer.html. */
+const CONVOCATORIA = {
+  tancament: '2027-01-18',
+  textData: '18 de gener',
+  enllac: 'https://landerer.adecte.cat'
+};
+
+// Dies de calendari fins a una data 'AAAA-MM-DD', en hora d'aquí.
+function diesFins(data) {
+  const avui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  return Math.round((Date.parse(data) - Date.parse(avui)) / 86400000);
+}
+
+function iniciaConvocatoria() {
+  const dies = diesFins(CONVOCATORIA.tancament);
+  if (dies < 0) {
+    document.querySelectorAll('[data-text-tancat]').forEach(el => { el.textContent = el.dataset.textTancat; });
+    return;
+  }
+  const capcalera = document.querySelector('header.capcalera');
+  if (!capcalera) return;
+
+  const termini = dies === 0 ? 'avui és l\'últim dia'
+    : dies === 1 ? 'queda 1 dia'
+    : `queden ${dies} dies`;
+  const franja = document.createElement('a');
+  franja.href = CONVOCATORIA.enllac;
+  franja.className = 'franja-convocatoria';
+  franja.innerHTML = `
+    <span class="contenidor franja-contingut">
+      <span class="franja-etiqueta">Inscripcions obertes</span>
+      <span class="franja-text">Landerer III<span class="franja-detall">: envia el teu experiment a l'estratosfera · fins al ${CONVOCATORIA.textData}</span> · <strong>${termini}</strong></span>
+      <span class="franja-boto">Inscriu-t'hi →</span>
+    </span>`;
+  capcalera.appendChild(franja);
+
+  // S'encongeix en fer scroll.
+  const ajusta = () => franja.classList.toggle('petita', window.scrollY > 40);
+  window.addEventListener('scroll', ajusta, { passive: true });
+  ajusta();
+}
+
 /* ---------- Inicialització ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   renderitzaNavPrincipal();
@@ -485,6 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-cel-estrellat]').forEach(c => iniciaCelEstrellat(c));
   iniciaWidgetCel();
   iniciaNavegacio();
+  iniciaConvocatoria();
   gestionaImatgesAmbAlternativa();
   iniciaLightbox();
   marcaNavActiu();
